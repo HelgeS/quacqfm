@@ -28,7 +28,7 @@ and python-sat 0.1.8.dev17.
 ```bash
 uv sync
 uv run python3 scripts/patch_cpmpy.py      # optional: the runs of the paper used it; it changes only the time
-for f in results/*.tar.xz; do tar -xJf "$f" -C results; done   # about 2.7 GB
+for f in results/*.tar.xz; do tar -xJf "$f" -C results; done   # about 1.8 GB
 ```
 
 ## Quick check
@@ -86,6 +86,9 @@ All scripts are in `scripts/`; all job lists are in `jobs/`; all results are in
   `acqnogoods/quacqfm` (`learn_at.py`).  QuAcqFM on the other models: the headline
   runs, through `results/acqnogoods/quacqfm_reuse_le50.jsonl`
   (`scripts/quacqfm_reuse.py`).
+  The AcqNogoods records hold no `qlog.wait_ms` (the wait before each query): no
+  report reads it, and as timing noise it made up most of the archive.  A rerun of
+  `acqnogoods.py` writes it.
 
 ### Checks
 
