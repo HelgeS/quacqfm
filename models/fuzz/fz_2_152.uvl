@@ -1,0 +1,53 @@
+features
+	f0
+		or
+			f1
+			f2
+		mandatory
+			f3
+				mandatory
+					f18
+					f19
+				alternative
+					f20
+					f21
+					f22
+					f23
+					f24
+					f25
+				or
+					f26
+						or
+							f30
+							f31
+							f32
+							f33
+					f27
+					f28
+			f4
+		alternative
+			f5
+			f6
+			f7
+				or
+					f8
+					f9
+					f10
+					f11
+					f12
+						mandatory
+							f29
+				optional
+					f13
+				alternative
+					f14
+					f15
+					f16
+					f17
+constraints
+	f8 => f26
+	f26 => f8
+	f5 | f24
+	f5 => f11
+	f7 => f11
+	f14 | f23

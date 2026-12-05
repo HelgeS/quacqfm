@@ -1,0 +1,93 @@
+features
+	f0
+		optional
+			f1
+				alternative
+					f3
+					f4
+						alternative
+							f11
+								mandatory
+									f16
+										mandatory
+											f17
+							f12
+								alternative
+									f25
+									f26
+									f27
+						optional
+							f13
+							f14
+							f15
+								alternative
+									f18
+									f19
+									f20
+										or
+											f22
+											f23
+											f24
+									f21
+					f5
+					f6
+						alternative
+							f28
+							f29
+							f30
+						or
+							f31
+							f32
+								mandatory
+									f33
+									f34
+								alternative
+									f35
+									f36
+									f37
+									f38
+					f7
+				or
+					f8
+						or
+							f39
+								or
+									f45
+									f46
+									f47
+								mandatory
+									f48
+									f49
+								alternative
+									f50
+									f51
+									f52
+									f53
+									f54
+							f40
+							f41
+							f42
+							f43
+							f44
+					f9
+					f10
+			f2
+constraints
+	f48 => f13
+	f6 | f14
+	f54 => f9
+	!(f21 & f42)
+	f28 => f46
+	f46 => f28
+	f29 => f4
+	f19 => f7
+	f20 => f7
+	f21 => f7
+	!(f40 & f23)
+	!(f29 & f52)
+	f10 => f18
+	f8 => f24
+	f10 => f24
+	f6 | f27
+	f31 => f29
+	f29 => f31

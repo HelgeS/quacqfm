@@ -1,0 +1,20 @@
+features
+	f0
+		or
+			f1
+				alternative
+					f4
+						optional
+							f11
+					f5
+					f6
+					f7
+					f8
+				optional
+					f9
+					f10
+			f2
+			f3
+constraints
+	f10 => f5
+	f2 | f8

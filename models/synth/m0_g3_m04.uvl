@@ -1,0 +1,18 @@
+features
+    P
+        alternative
+            G0_0
+            G0_1
+            G0_2
+        alternative
+            G1_0
+            G1_1
+            G1_2
+        alternative
+            G2_0
+            G2_1
+            G2_2
+        alternative
+            G3_0
+            G3_1
+            G3_2

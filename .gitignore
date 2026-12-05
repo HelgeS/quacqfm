@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# the unpacked runs (the archives are results/*.tar.xz; the files directly in
+# results/<experiment>/ stay tracked)
+/results/*/*/
+/figures/
