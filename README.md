@@ -44,7 +44,9 @@ uv run python3 variants.py --variant nomemory --verify models/corpus/REAL-FM-6.u
 uv run python3 acqnogoods.py --verify models/corpus/REAL-FM-6.uvl
 ```
 
-Each run prints the number of queries and `equivalent: True`.
+Each run ends with `equivalent to target: True` (`acqnogoods.py`: `converged, ...,
+equivalent True`).  The run of `variants.py` and the runs of QuAcqFM print the
+queries further up.
 
 ## Tables and figures
 
@@ -144,7 +146,8 @@ from the results in this package.
   repository that are not part of this package.
 - `variants.py`, `acqnogoods.py` and `learn_at.py` are the files of the runs, with only
   the imports and the comments changed (the syntax trees are equal without the
-  docstrings).  So the JSONs of AcqNogoods record `script_sha256` = `91fa9b1c3081`
+  docstrings).  One exception: where `/proc` does not exist (macOS), the memory
+  limit of `acqnogoods.py` reads the memory of the process from psutil.  So the JSONs of AcqNogoods record `script_sha256` = `91fa9b1c3081`
   and those of `learn_at.py` `wrapper_sha256` = `b61b8d6f0c34`, the hashes of the
   files before this change.
 - `baselines.py` merges the modules of the development repository that the

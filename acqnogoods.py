@@ -246,6 +246,9 @@ class AcqNogoods:
 
 
 def _rss_mb():
+    if not os.path.exists("/proc/self/statm"):  # not Linux (e.g. macOS)
+        import psutil
+        return psutil.Process().memory_info().rss / 2**20
     with open("/proc/self/statm") as f:
         return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2**20
 
