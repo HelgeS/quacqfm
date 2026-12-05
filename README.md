@@ -90,7 +90,9 @@ All scripts are in `scripts/`; all job lists are in `jobs/`; all results are in
 ### Checks
 
 - `scripts/check_acqnogoods.py`: the checks of the implementation of AcqNogoods
-  (Implementation in `app:acqnogoods`).
+  (Implementation in `app:acqnogoods`).  Run it on a machine with no other load:
+  its last check (`wrapper`) keeps the 1 s solver limits of QuAcqFM.  One check:
+  `scripts/check_acqnogoods.py wrapper`.
 - `scripts/count_solutions.py --check`: the count of `|sol(T)|` against an
   enumeration; without `--check` it writes `results/acqnogoods/solutions.csv`.
 - `scripts/gen_fuzz.py` and `scripts/gen_synth.py` write the models of
