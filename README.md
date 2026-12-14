@@ -1,5 +1,11 @@
 # QuAcqFM: replication package
 
+> **Active Constraint Acquisition of Feature Models with Constraints of Unknown Arity**
+> A. Boukhari, S. Djebour, Y. M. Jourdan, N. Lazaar, H. Spieker
+>
+> 📄 **Paper: [paper.pdf](paper.pdf)**  ·  📎 **Supplementary material: [supplementary.pdf](supplementary.pdf)**
+> (proofs, comparison with AcqNogoods, implementation details, further tables)
+
 This package reproduces the tables, the figure and the numbers of the paper on
 QuAcqFM, the constraint acquisition of feature models with partial queries.  It holds
 the learners, the models, the job lists of each experiment, the results of the paper
@@ -9,10 +15,12 @@ the learners, the models, the job lists of each experiment, the results of the p
 
 | Path | What |
 |---|---|
+| `paper.pdf` | The paper (Sections 1–8, Table 1, Figures 1–2) |
+| `supplementary.pdf` | The supplementary material (Sections A–G, Tables 2–8, Figure 3) |
 | `quacqfm.py` | QuAcqFM, one self-contained file |
-| `variants.py` | The variants of QuAcqFM that `quacqfm.py` has no option for (`tab:correct`, `tab:rq4ci`) |
+| `variants.py` | The variants of QuAcqFM that `quacqfm.py` has no option for (Tables 1 and 4) |
 | `baselines.py` | QuAcq, MQuAcq2 and GrowAcq of PyConA on the graph bias (MQuAcqFM, GrowAcqFM) and on a materialised bias |
-| `acqnogoods.py` | AcqNogoods (our implementation), for `app:acqnogoods` |
+| `acqnogoods.py` | AcqNogoods (our implementation), for Supplement B |
 | `learn_at.py` | `quacqfm.py` that also records the query count of each learned constraint |
 | `models/` | The corpus, the fuzz set and the synthetic models (see `models/README.md`) |
 | `jobs/` | One line for each run of the paper |
@@ -51,19 +59,23 @@ queries further up.
 ## Tables and figures
 
 Each report reads `results/` and prints the cells of its tables (`--tex`: LaTeX rows).
+Tables 2–8 and Figure 3 are in the supplementary material.  The reports also print
+the LaTeX label of each table (in parentheses below).
 
 | Paper | Learner | Jobs | Results | Report |
 |---|---|---|---|---|
-| Table `tab:correct` (QuAcqFM, MQuAcqFM, GrowAcqFM rows), RQ3 | `quacqfm.py`, `baselines.py --bias rot` | `main.txt` | `headline/`, `family/` | `report_quacqfm.py --tex`, `report_family.py --tex` |
-| Table `tab:correct` (in parentheses: after 24 h), RQ3 | the same | `long.txt` | `long/` | `report_long.py` |
-| Table `tab:correct` (variants), Table `tab:rq4ci` | `variants.py`, `quacqfm.py` with an option, `baselines.py --bias graph` | `main.txt`, `ablation_small.txt` | `ablation/`, `headline/` | `report_variants.py --tex` |
-| Table `tab:rq1`, Table `tab:stops`, Table `tab:qlog` | `quacqfm.py` | `main.txt` | `headline/` | `report_quacqfm.py --tex` |
-| Table `tab:rq2`, Figure `fig:rq3` | `baselines.py` | `main.txt` | `bias/`, `family/`, `headline/` | `report_family.py --tex`, `figures.py` |
-| Table `tab:rq3` | `baselines.py --bias rot` | `main.txt` | `family/`, `headline/` | `report_family.py --tex` |
-| Models (Setup) | | | `models/models.csv` | `report_corpus.py` |
-| `app:acqnogoods`: Table `tab:acqnogoods`, Table `tab:acqnogoods-cutoff` | `acqnogoods.py`, `learn_at.py` | `acqnogoods.txt` | `acqnogoods/` | `tex_acqnogoods.py`; the numbers of the text: `report_acqnogoods.py --jobs 4` |
-| Proposition `prop:lower` (brute-force check) | | | | `scripts/lower_bound/check_*.py`; `count_free_pairs.py models/corpus/model_20221026_1860047321.uvl` gives the 21 groups |
+| Table 1 (`tab:correct`; QuAcqFM, MQuAcqFM, GrowAcqFM rows), RQ3 (Section 6.2) | `quacqfm.py`, `baselines.py --bias rot` | `main.txt` | `headline/`, `family/` | `report_quacqfm.py --tex`, `report_family.py --tex` |
+| Table 1 (in parentheses: after 24 h), RQ3 (Section 6.2) | the same | `long.txt` | `long/` | `report_long.py` |
+| Table 1 (variants), Table 4 (`tab:rq4ci`, Supplement D) | `variants.py`, `quacqfm.py` with an option, `baselines.py --bias graph` | `main.txt`, `ablation_small.txt` | `ablation/`, `headline/` | `report_variants.py --tex` |
+| Table 7 (`tab:rq1`, Supplement F), Table 8 (`tab:qlog`, Supplement G) | `quacqfm.py` | `main.txt` | `headline/` | `report_quacqfm.py --tex` |
+| Table 5 (`tab:rq2`), Figure 3 (`fig:rq3`), Supplement E | `baselines.py` | `main.txt` | `bias/`, `family/`, `headline/` | `report_family.py --tex`, `figures.py` |
+| Table 6 (`tab:rq3`, Supplement E) | `baselines.py --bias rot` | `main.txt` | `family/`, `headline/` | `report_family.py --tex` |
+| Models (Section 6.1) | | | `models/models.csv` | `report_corpus.py` |
+| Supplement B: Table 2 (`tab:acqnogoods`), Table 3 (`tab:acqnogoods-cutoff`) | `acqnogoods.py`, `learn_at.py` | `acqnogoods.txt` | `acqnogoods/` | `tex_acqnogoods.py`; the numbers of the text: `report_acqnogoods.py --jobs 4` |
+| Proposition 2 (`prop:lower`, proof in Supplement A.3; brute-force check) | | | | `scripts/lower_bound/check_*.py`; `count_free_pairs.py models/corpus/model_20221026_1860047321.uvl` gives the 21 groups |
 
+`report_quacqfm.py` also prints a table of the end states (`tab:stops`).  This table
+is not in the paper.
 All scripts are in `scripts/`; all job lists are in `jobs/`; all results are in
 `results/`.  Run each script from the root of the package, for example
 `uv run python3 scripts/report_quacqfm.py --tex`.
@@ -93,7 +105,7 @@ All scripts are in `scripts/`; all job lists are in `jobs/`; all results are in
 ### Checks
 
 - `scripts/check_acqnogoods.py`: the checks of the implementation of AcqNogoods
-  (Implementation in `app:acqnogoods`).  Run it on a machine with no other load:
+  (Implementation in Supplement B).  Run it on a machine with no other load:
   its last check (`wrapper`) keeps the 1 s solver limits of QuAcqFM.  One check:
   `scripts/check_acqnogoods.py wrapper`.
 - `scripts/count_solutions.py --check`: the count of `|sol(T)|` against an
